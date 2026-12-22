@@ -314,6 +314,8 @@ a { color: var(--flame); }
     </div>
     <div class="more">
       <a class="btn small" href="https://amazon.com/author/damak-ua" target="_blank" rel="noopener">Усі книжки автора</a>
+      <a class="btn small" href="https://damakren.github.io/#uk">Усі книжки — світ «Три дороги»</a>
+      <a class="btn small" href="https://damakren.github.io/shchedryk/">Новорічне: «Щедрик», якого видно</a>
       <a class="btn small" href="https://damakren.github.io/fireside/" lang="en">In English: Conversations by the Fire</a>
     </div>
     <div class="sign"><span class="hand">Данило Макаренко</span><span>Ніц не роби — живи!</span></div>
@@ -1319,6 +1321,18 @@ Promise.all([fontsReady].concat(imgs)).then(function (res) {
   tick();
   finishLoading();
 }).catch(function (err) { if (window.console) console.error('world:', err && (err.stack || err)); no3D(); });
+})();
+</script>
+
+<script>/* Лічильник відвідувань і переходів (GoatCounter, без кукі; рахує лише на github.io) */
+(function () {
+  if (!/github\.io$/.test(location.hostname)) return;
+  var s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://damakren.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.appendChild(s);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var m = a.href.match(/amazon\.([a-z.]+)\/dp\/(\w+)/), g = a.href.match(/github\.io\/(\w*)/), n = m ? 'buy-rozmovy-' + m[2] + '-' + m[1] : /amazon\..*author/.test(a.href) ? 'go-author' : g ? 'go-' + (g[1] || 'tri') : '';
+    if (n) window.goatcounter.count({ path: 'event/' + n, title: n, event: true });
+  }, true);
 })();
 </script>
 
